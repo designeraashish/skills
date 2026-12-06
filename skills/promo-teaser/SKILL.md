@@ -12,6 +12,8 @@ python3 ~/.claude/skills/promo-teaser/scripts/make_teaser.py spec.json --storybo
 python3 ~/.claude/skills/promo-teaser/scripts/make_teaser.py spec.json                          # ~1 min for 30 s at 1080p60
 ```
 
+The script makes the motion video only. It does not add music or sound effects; the user handles sound separately.
+
 It needs `ffmpeg` on PATH and Python with Pillow and numpy (`python3 -m pip install pillow numpy` if the import fails).
 
 ## The five acts
@@ -33,7 +35,7 @@ Acts share the 30 seconds roughly 7 / 8 / 6 / 6 / 3. Leave an act out of `acts` 
 3. **Write the spec** as a JSON file in the scratchpad or project folder (format below).
 4. **Storyboard first.** Run with `--storyboard`, open the PNG with Read and check: is any text clipped or too long, does every act show the clips you expect, is white text readable over the footage. Show the storyboard to the user when the text or clip order is a judgment call.
 5. **Render** without flags. Use `--draft` (half size, 30fps, about 15 s) when the user wants to judge timing before the final.
-6. **Report** the saved path. The default is `~/Downloads/<name> <size> <secs>s <date>.mp4`.
+6. **Report** the saved path. The default is `~/Downloads/<name> <size> <secs>s <date>.mp4`. Tell the user the video is motion only: music and sound effects are not added, so they handle those separately.
 
 ## Spec
 
