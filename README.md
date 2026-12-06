@@ -23,9 +23,19 @@ Plugin skills are namespaced, so you call them as `/aashish:promo-teaser`. Claud
 
 The skills need `ffmpeg` on your PATH and Python 3 with Pillow and numpy (`python3 -m pip install pillow numpy`).
 
-## What it doesn't do
+## Sound
 
-The script creates the motion video only. It doesn't add music or sound effects, so you handle those separately in your editor.
+The script creates the motion video only. It doesn't add music or sound effects, so you handle those separately.
+
+To make that easy, every render also writes a cue sheet next to the video, `<video>.cues.json`. It lists every cut, wipe, text entrance and transition with its time and frame number:
+
+```json
+{"t": 8.289, "frame": 497, "act": "counter", "type": "cut", "note": "hard cut to Deep Blue"}
+{"t": 13.2, "frame": 792, "act": "counter", "type": "count_land", "note": "number lands on 160+"}
+{"t": 20.35, "frame": 1221, "act": "lens", "type": "lens_open", "note": "lens opens up to fill the frame", "length": 0.65}
+```
+
+Hand the video and the cue sheet to your editor, or to another AI tool, and it knows exactly where each sound should land.
 
 ## Why use it?
 
