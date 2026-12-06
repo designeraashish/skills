@@ -56,8 +56,7 @@ Acts share the 30 seconds roughly 7 / 8 / 6 / 6 / 3. Leave an act out of `acts` 
     "lens": "Every view, live.",
     "cards": ["Build.", "Ship."],
     "end": {"title": "acme.com", "tagline": "Planning for teams that ship", "logo": "~/acme-logo.png"}
-  },
-  "music": "~/Music/track.mp3"
+  }
 }
 ```
 
@@ -73,7 +72,6 @@ Acts share the 30 seconds roughly 7 / 8 / 6 / 6 / 3. Leave an act out of `acts` 
 | `text.end` | `title`, `tagline`, `logo` (PNG with transparency, shown 64px tall). All optional. |
 | `acts` | Order and choice of acts, default `["strips","counter","lens","cards","end"]`. |
 | `looks` | With fewer than 4 clips the script reuses each clip in altered versions (mono, pixel, duotone, invert, threshold) so strips and cuts still differ. `false` turns that off, `true` forces it on. |
-| `music`, `music_volume` | Optional audio file, looped to length and faded out. Without it the video has a silent track. Only use music the user supplies. |
 | `out` | Output path, or pass `--out`. |
 
 ## Writing the text

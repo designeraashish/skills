@@ -867,16 +867,8 @@ def main():
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                "-r", str(fps), "-i", "-"]
-        music = spec.get("music")
-        if music:
-            music = os.path.expanduser(music)
-            if not os.path.exists(music):
-                die(f"music not found: {music}")
-            vol = float(spec.get("music_volume", 0.9))
-            cmd += ["-stream_loop", "-1", "-i", music, "-af",
-                    f"afade=t=in:d=0.3,afade=t=out:st={duration - 1.6:.2f}:d=1.6,volume={vol}"]
-        else:
-            cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+        # motion only: a silent track keeps players and platforms happy
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         cmd += ["-map", "0:v", "-map", "1:a", "-t", f"{duration:.3f}", "-c:v", "libx264", "-preset", "medium",
                 "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
