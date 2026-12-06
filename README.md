@@ -23,6 +23,10 @@ Plugin skills are namespaced, so you call them as `/aashish:promo-teaser`. Claud
 
 The skills need `ffmpeg` on your PATH and Python 3 with Pillow and numpy (`python3 -m pip install pillow numpy`).
 
+## What it doesn't do
+
+The script creates the motion video only. It doesn't add music or sound effects, so you handle those separately in your editor.
+
 ## Why use it?
 
 Agents can cut video, but they don't know what a good edit looks like.
