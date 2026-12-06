@@ -1,8 +1,11 @@
 {
-  "name": "designeraashish-skills",
+  "name": "aashish",
   "description": "Skills for making promo videos and motion design with Claude.",
   "version": "1.0.0",
-  "author": { "name": "Aashish Kumar", "url": "https://github.com/designeraashish" },
+  "author": {
+    "name": "Aashish Kumar",
+    "url": "https://github.com/designeraashish"
+  },
   "repository": "https://github.com/designeraashish/skills",
   "license": "MIT"
 }
