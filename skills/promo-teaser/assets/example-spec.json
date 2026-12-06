@@ -1,0 +1,20 @@
+{
+  "name": "Promo teaser",
+  "size": "16:9",
+  "duration": 30,
+  "accent": "#ff4a2e",
+  "clips": [
+    {"path": "clip-01.mp4", "label": "First feature"},
+    {"path": "clip-02.mp4", "label": "Second feature"},
+    {"path": "clip-03.mp4", "label": "Third feature"},
+    {"path": "clip-04.mp4", "label": "Fourth feature"},
+    {"path": "still-05.png", "label": "Fifth feature"}
+  ],
+  "text": {
+    "strips": "One product.",
+    "counter": {"to": 100, "suffix": "+", "unit": "features"},
+    "lens": "Every view, live.",
+    "cards": ["Build.", "Ship."],
+    "end": {"title": "example.com", "tagline": "One line about what it does"}
+  }
+}

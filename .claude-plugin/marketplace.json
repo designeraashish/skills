@@ -1,0 +1,11 @@
+{
+  "name": "designeraashish",
+  "owner": { "name": "Aashish Kumar" },
+  "plugins": [
+    {
+      "name": "designeraashish-skills",
+      "source": "./",
+      "description": "Skills for making promo videos and motion design with Claude."
+    }
+  ]
+}
