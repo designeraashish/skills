@@ -8,6 +8,10 @@ fast-cut promo teaser in five acts: strips, counter, lens, cards, end card.
     python3 make_teaser.py spec.json                          # full render
     python3 make_teaser.py spec.json --draft                  # half size, 30 fps
 
+The video is motion only (silent track). Next to it the script writes
+<video>.cues.json: every cut, wipe, text entrance and transition with its time
+and frame, so music and sound effects can be placed afterwards.
+
 Needs ffmpeg/ffprobe on PATH and Python with Pillow and numpy.
 """
 import argparse
@@ -303,7 +307,14 @@ class Source:
 
 
 class Ctx:
-    pass
+    def cue(self, dt, kind, note="", length=None):
+        """Log a moment a sound designer would care about (dt = seconds into the current act)."""
+        c = {"t": round(self.act_t0 + dt, 3), "act": self.act_name, "type": kind}
+        if note:
+            c["note"] = note
+        if length:
+            c["length"] = round(length, 3)
+        self.cues.append(c)
 
 
 # ---------- acts ----------
@@ -343,6 +354,13 @@ class Strips(Act):
         self.full = None
         self.text = ctx.text.get("strips", "")
         self.m = self.ns // 2
+        for k, pt in enumerate(self.phase_t):
+            for i in range(self.ns):
+                ctx.cue(pt + i * self.stag, "strip_wipe", f"strip {i + 1} of {self.ns}, " +
+                        ("slides in" if k == 0 else "swaps clip"), self.wipe)
+        if self.text:
+            ctx.cue(0.7, "text_in", self.text, len(self.text) / 24)
+        ctx.cue(dur - self.ex, "strip_expand", "one strip widens to fill the frame", self.ex)
 
     def vi(self, i, ph):
         return ctx_variant_index(self.ctx, i + ph * self.shift)
@@ -424,6 +442,20 @@ class Counter(Act):
         self.cuts = cuts
         self.idx = -1
         self.cur = None
+        for i, c in enumerate(cuts):
+            if self.style == "frames":
+                ctx.cue(c, "inset_cut", "a framed inset changes clip")
+            else:
+                v = ctx.variants[ctx_variant_index(ctx, ctx.carry + i) if i else ctx.carry]
+                if i:
+                    ctx.cue(c, "cut", ("hard cut to " + v["label"]) if v["label"] else "hard cut")
+        if self.to is not None:
+            ctx.cue(dur * 0.05, "count_start", f"number starts counting up to {self.to}",
+                    dur - self.hold - dur * 0.05)
+            ctx.cue(dur - self.hold, "count_land", f"number lands on {self.to}{self.suffix}")
+        if self.unit:
+            ctx.cue(dur - self.hold + 0.15 if self.to is not None else 0.3, "text_in", self.unit,
+                    len(self.unit) / 24)
         if self.to is not None:
             self.digits = len(str(int(self.to)))
             full = "0" * self.digits + self.suffix
@@ -553,6 +585,11 @@ class Lens(Act):
         self.text = ctx.text.get("lens", "")
         self.ex = 0.65
         ctx.carry = self.vc
+        ctx.cue(0.1, "lens_in", "round lens pops in", 0.45)
+        if self.text:
+            ctx.cue(0.5, "text_in", self.text, len(self.text) / 24)
+        ctx.cue(self.switch, "lens_switch", "lens blinks and shows a new clip", 0.32)
+        ctx.cue(dur - self.ex, "lens_open", "lens opens up to fill the frame", self.ex)
 
     def render(self, t, canvas):
         ctx = self.ctx
@@ -614,6 +651,16 @@ class Cards(Act):
         self.exit = 0.45
         self.deck = {}
         self.first = ctx.carry + 1
+        ctx.cue(0.0, "cards_in", "card stack rises from below", 0.7)
+        for w, st in zip(self.words, (0.25, 0.95)):
+            if w:
+                ctx.cue(st, "text_in", w, len(w) / 24)
+        k = 0
+        while (k + 1) * self.beat <= dur - self.exit + 0.01:
+            ctx.cue(k * self.beat, "card_shuffle", "top card swings out to the " +
+                    ("right" if k % 2 == 0 else "left") + " and tucks under the stack", self.beat)
+            k += 1
+        ctx.cue(dur - self.exit, "fade_out", "cards fade to the dark background", self.exit)
 
     def card(self, j, cx, cy, rot, canvas):
         if j not in self.deck:
@@ -703,6 +750,12 @@ class End(Act):
             im = Image.open(os.path.expanduser(e["logo"])).convert("RGBA")
             h = int(64 * ctx.u)
             self.logo = np.asarray(im.resize((max(1, int(im.width * h / im.height)), h), Image.LANCZOS))
+        step = 0
+        for name, present in (("logo", self.logo is not None), ("title", True), ("tagline", True)):
+            if present:
+                if name == "logo" or getattr(self, name, ""):
+                    ctx.cue(0.15 + step * 0.16, "end_in", f"{name} fades in", 0.55)
+                step += 1
 
     def render(self, t, canvas):
         ctx = self.ctx
@@ -838,6 +891,7 @@ def main():
     ctx.carry = 0
     ctx.tg = 0.0
     ctx.open_sources = set()
+    ctx.cues, ctx.act_t0, ctx.act_name = [], 0.0, ""
 
     names = spec.get("acts") or ["strips", "counter", "lens", "cards", "end"]
     for n in names:
@@ -885,6 +939,9 @@ def main():
                     prev = canvas.copy()
                     act.close()
                 act_i = i
+                ctx.act_name, ctx.act_t0 = sched[i][0], t
+                ctx.cues.append({"t": round(t, 3), "act": sched[i][0], "type": "act_start",
+                                 "note": f"{sched[i][0]} act begins"})
                 act = ACTS[sched[i][0]](ctx, sched[i][2], prev)
             act.render(t - sched[i][1], canvas)
             if enc:
@@ -903,6 +960,15 @@ def main():
         if enc.wait() != 0:
             die("ffmpeg failed while encoding")
         print(f"\rSaved: {out}" + " " * 20)
+        cues = sorted(ctx.cues, key=lambda c: c["t"])
+        for c in cues:
+            c["frame"] = int(round(c["t"] * fps))
+        cue_path = os.path.splitext(out)[0] + ".cues.json"
+        with open(cue_path, "w") as fh:
+            json.dump({"video": os.path.basename(out), "duration": duration, "fps": fps, "width": W, "height": H,
+                       "acts": [{"name": n, "start": round(a, 3), "end": round(a + d, 3)} for n, a, d in sched],
+                       "cues": cues}, fh, indent=1)
+        print(f"Cues:  {cue_path}")
     else:
         cols = 2
         rows = math.ceil(len(shots) / cols)
