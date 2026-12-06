@@ -1,7 +1,5 @@
 # Skills For Promo Videos and Motion Design
 
-[![skills.sh](https://skills.sh/b/designeraashish/skills)](https://skills.sh/designeraashish/skills)
-
 For designers, founders and marketers who want to turn raw clips into finished promo videos with Claude.
 
 Editing a teaser by hand means hours of cutting, timing and type work for thirty seconds of video. These skills package that editing so you can go from a folder of clips to a finished video in about a minute.
