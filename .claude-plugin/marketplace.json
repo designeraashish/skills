@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "designeraashish-skills",
+      "name": "aashish",
       "source": "./",
       "description": "Skills for making promo videos and motion design with Claude."
     }

@@ -1,71 +1,51 @@
-# Skills
+# Skills For Promo Videos and Motion Design
 
-Skills for making promo videos and motion design with Claude.
+[![skills.sh](https://skills.sh/b/designeraashish/skills)](https://skills.sh/designeraashish/skills)
 
-## promo-teaser
+For designers, founders and marketers who want to turn raw clips into finished promo videos with Claude.
 
-Turns up to 10 clips or images and a few lines of text into a fast-cut promo teaser (MP4, 60fps).
+Editing a teaser by hand means hours of cutting, timing and type work for thirty seconds of video. These skills package that editing so you can go from a folder of clips to a finished video in about a minute.
 
-![Storyboard of the five acts](assets/storyboard.png)
-
-The edit runs in five acts:
-
-| Act | What happens | Your text |
-|---|---|---|
-| Strips | A different clip in each vertical strip, swapping in staggered wipes | One line, bottom left |
-| Counter | Hard cuts under a big dot-matrix number that counts up | The figure, a suffix and a unit: `160+ effects` |
-| Lens | A round lens drifts over one clip showing another, then opens to fill the frame | One line, top left |
-| Cards | Clips as rounded cards shuffling on a dark background | One word above, one below |
-| End | Logo, URL and tagline | All optional |
-
-- Sizes: 16:9, 3:2, 1:1, 4:5, 9:16
-- Length: 8 to 90 seconds (30 by default)
-- A 30-second 1080p60 render takes about a minute
-- Optional music track, your own accent colour, your own logo
+They come out of the videos I make for my own products. When an edit works, I turn it into a skill.
 
 ## Install
 
-**Claude Code plugin**
+```bash
+npx skills@latest add designeraashish/skills
+```
+
+Or, in Claude Code, install it as a plugin:
 
 ```
 /plugin marketplace add designeraashish/skills
-/plugin install designeraashish-skills@designeraashish
+/plugin install aashish@designeraashish
 ```
 
-**Skills CLI**
+Plugin skills are namespaced, so you call them as `/aashish:promo-teaser`. Claude still picks them up on its own when your request matches.
 
-```bash
-npx skills add designeraashish/skills
-```
+The skills need `ffmpeg` on your PATH and Python 3 with Pillow and numpy (`python3 -m pip install pillow numpy`).
 
-**By hand**
+## Why use it?
 
-```bash
-git clone https://github.com/designeraashish/skills.git
-cp -R skills/skills/promo-teaser ~/.claude/skills/
-```
+Agents can cut video, but they don't know what a good edit looks like.
 
-## Requirements
+Ask for a promo and you usually get a slideshow: clips placed end to end, a crossfade between each one and a title in the middle. Nothing is timed to anything, and the text is either too long or too big.
 
-- `ffmpeg` on your PATH
-- Python 3 with Pillow and numpy: `python3 -m pip install pillow numpy`
+These skills carry the decisions that make an edit feel designed: how long each cut holds, when the type comes in, how large it is, what moves and what stays still. You bring the clips and a few words. The skill handles the edit.
 
-## Use
+## Reference
+
+- **[promo-teaser](skills/promo-teaser)** — Turns up to 10 clips or images and a few lines of text into a fast-cut teaser in five acts: strips, a dot-matrix counter, a lens reveal, shuffling cards and an end card. Any size from 16:9 to 9:16, 60fps, 8 to 90 seconds.
+
+## Try it
 
 Give Claude your clips and say what you want:
 
 > Make a promo teaser from the clips in ~/Movies/launch, 9:16, counter to 120+ integrations, end on acme.com
 
-Claude writes a small spec, shows you a storyboard, then renders the video to `~/Downloads`.
+Claude writes a small spec, shows you a storyboard, then saves the video to `~/Downloads`.
 
-You can also run the script yourself:
-
-```bash
-python3 skills/promo-teaser/scripts/make_teaser.py spec.json --storyboard board.png
-python3 skills/promo-teaser/scripts/make_teaser.py spec.json
-```
-
-See [`skills/promo-teaser/SKILL.md`](skills/promo-teaser/SKILL.md) for the spec format and [`assets/example-spec.json`](skills/promo-teaser/assets/example-spec.json) for a starting point.
+<img width="480" alt="Storyboard of the five acts of promo-teaser" src="assets/storyboard.png" />
 
 ## License
 
