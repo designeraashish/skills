@@ -19,11 +19,11 @@ Or, in Claude Code, install it as a plugin:
 /plugin install aashish@designeraashish
 ```
 
-Plugin skills are namespaced, so you call them as `/aashish:promo-teaser`. Claude still picks them up on its own when your request matches.
+Plugin skills are namespaced, so you call them as `/aashish:promo-teaser` or `/aashish:theme-switch-transitions`. Claude still picks them up on its own when your request matches.
 
-The skills need `ffmpeg` on your PATH and Python 3 with Pillow and numpy (`python3 -m pip install pillow numpy`).
+promo-teaser needs `ffmpeg` on your PATH and Python 3 with Pillow and numpy (`python3 -m pip install pillow numpy`). theme-switch-transitions needs nothing; its optional check script uses Node 22+ and Chrome.
 
-## Sound
+## Sound (promo-teaser)
 
 The script creates the motion video only. It doesn't add music or sound effects, so you handle those separately.
 
@@ -48,6 +48,7 @@ These skills carry the decisions that make an edit feel designed: how long each 
 ## Reference
 
 - **[promo-teaser](skills/promo-teaser)** — Turns up to 10 clips or images and a few lines of text into a fast-cut teaser in five acts: strips, a dot-matrix counter, a lens reveal, shuffling cards and an end card. Any size from 16:9 to 9:16, 60fps, 8 to 90 seconds. Motion only, with a cue sheet of every cut for adding sound afterwards.
+- **[theme-switch-transitions](skills/theme-switch-transitions)** — Adds an animated light/dark switch to any site or app in one of four styles: a circle from the toggle, a straight wipe, a band of dither dots, or a band of flickering ASCII glyphs. One small file with no dependencies, built on the View Transitions API, with a fade for reduced motion. Works in React, Next.js, Vue, Svelte, Astro or plain HTML.
 
 ## Try it
 
@@ -58,6 +59,12 @@ Give Claude your clips and say what you want:
 Claude writes a small spec, shows you a storyboard, then saves the video to `~/Downloads`.
 
 <img width="480" alt="Storyboard of the five acts of promo-teaser" src="assets/storyboard.png" />
+
+> Make our theme toggle switch to dark mode with the dither transition
+
+Claude finds your toggle, adds the switch, shows you all four styles on a demo page and checks it runs at 60fps.
+
+<img width="800" alt="Dither and ASCII theme switches caught half-way" src="assets/theme-switch.jpg" />
 
 ## License
 

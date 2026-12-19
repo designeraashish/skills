@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme switch transitions</title>
+    <style>
+      :root { --bg: #f4f4f2; --card: #e8e8e5; --fg: #111; --muted: #666; color-scheme: light; }
+      :root[data-theme="dark"] { --bg: #0b0b0c; --card: #19191b; --fg: #f2f2f2; --muted: #8c8c90; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
+      header { position: sticky; top: 0; display: flex; gap: 8px; align-items: center; padding: 16px 24px; background: var(--bg); }
+      header strong { margin-right: auto; font-weight: 500; }
+      button { font: inherit; font-size: 14px; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--card); color: var(--fg); cursor: pointer; }
+      button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+      #toggle { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
+      main { padding: 48px 24px; max-width: 1100px; margin: 0 auto; }
+      h1 { font-weight: 300; font-size: clamp(40px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 16px; }
+      p { color: var(--muted); max-width: 52ch; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 40px; }
+      .card { background: var(--card); border-radius: 20px; height: 180px; padding: 20px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Theme switch</strong>
+      <button data-style="circle">Circle</button>
+      <button data-style="wipe">Wipe</button>
+      <button data-style="dither" aria-pressed="true">Dither</button>
+      <button data-style="ascii">ASCII</button>
+      <button id="toggle" aria-label="Switch theme">◐</button>
+    </header>
+    <main>
+      <h1>Light to dark,<br />one click.</h1>
+      <p>Pick a style above, then press the round button. Dither and ASCII draw a band of dots or glyphs in the new theme's colours just ahead of the edge.</p>
+      <div class="grid"><div class="card">One</div><div class="card">Two</div><div class="card">Three</div><div class="card">Four</div><div class="card">Five</div><div class="card">Six</div></div>
+    </main>
+    <script type="module">
+      import { switchTheme } from "./theme-switch.js";
+      let style = new URLSearchParams(location.search).get("style") || "dither";
+      const pick = (s) => { style = s; document.querySelectorAll("[data-style]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.style === s))); };
+      pick(style);
+      document.querySelectorAll("[data-style]").forEach((b) => (b.onclick = () => pick(b.dataset.style)));
+      document.getElementById("toggle").onclick = (e) => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        switchTheme({ style, from: e.currentTarget, wipeFrom: "left", apply: () => (document.documentElement.dataset.theme = next) });
+      };
+    </script>
+  </body>
+</html>
