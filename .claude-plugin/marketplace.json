@@ -1,6 +1,6 @@
 {
   "name": "designeraashish",
-  "description": "Skills for making promo videos and UI motion with Claude.",
+  "description": "Skills for making promo videos and UI motion with Claude, and for keeping cloud bills in check.",
   "owner": {
     "name": "Aashish Kumar"
   },
@@ -8,7 +8,7 @@
     {
       "name": "aashish",
       "source": "./",
-      "description": "Skills for making promo videos and UI motion with Claude."
+      "description": "Skills for making promo videos and UI motion with Claude, and for keeping cloud bills in check."
     }
   ]
 }
