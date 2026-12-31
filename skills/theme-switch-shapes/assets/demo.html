@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light to dark, five shapes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --page: #fff; --fill: #f3f3f4; --ink: #0d0d0f; --mute: #66666e; color-scheme: light; }
+  :root[data-theme="dark"] { --page: #0d0d0f; --fill: #1a1a1e; --ink: #f6f6f7; --mute: #9b9ba4; color-scheme: dark; }
+  body { min-height: 100vh; padding: clamp(16px, 3vw, 44px); background: var(--page); color: var(--ink); font: 400 17px/1.5 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--fill); color: var(--ink); font: 500 15px/1 inherit; font-family: inherit; cursor: pointer; }
+  button[aria-pressed="true"], #toggle { background: var(--ink); color: var(--page); }
+  #toggle { margin-left: auto; }
+  h1 { margin: clamp(40px, 9vh, 110px) 0 16px; font-weight: 500; font-size: clamp(44px, 8vw, 120px); line-height: .94; letter-spacing: -.055em; }
+  p { max-width: 48ch; color: var(--mute); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 44px; }
+  .cards div { height: 200px; padding: 20px; border-radius: 20px; background: var(--fill); }
+</style>
+</head>
+<body>
+<header>
+  <button data-shape="whirlpool">Whirlpool</button>
+  <button data-shape="ring-of-light">Ring of light</button>
+  <button data-shape="tide-pool">Tide pool</button>
+  <button data-shape="petal-haze">Petal haze</button>
+  <button data-shape="plume">Plume</button>
+  <button id="toggle" aria-label="Switch theme">Switch theme</button>
+</header>
+<h1>Light to dark,<br>five shapes</h1>
+<p>Pick a shape, then press Switch theme. Press it again to go back.</p>
+<div class="cards"><div>One</div><div>Two</div><div>Three</div><div>Four</div></div>
+<script type="module">
+  import { switchTheme, prepareSwitch, SHAPES } from './shape-switch.js';
+  const root = document.documentElement, picks = document.querySelectorAll('[data-shape]');
+  let shape;
+  const pick = (name) => { shape = name; prepareSwitch(name); picks.forEach((b) => b.setAttribute('aria-pressed', b.dataset.shape === name)); };
+  const asked = new URLSearchParams(location.search).get('shape');
+  pick(asked in SHAPES ? asked : 'whirlpool');
+  picks.forEach((b) => { b.onclick = () => pick(b.dataset.shape); });
+  document.getElementById('toggle').onclick = () => {
+    const to = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    switchTheme({ shape, to, apply: () => { root.dataset.theme = to; } });
+  };
+</script>
+</body>
+</html>
